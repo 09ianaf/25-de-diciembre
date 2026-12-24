@@ -13,17 +13,12 @@ main{width:min(900px,100%);margin:auto;padding:34px 18px 60px;text-align:center;
 h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:13px 0 8px;color:#fff4d9}
 .sub{color:#d9e6d9;font-size:16px;margin:0 0 26px}
 #gift{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;display:block;margin:10px auto 0;position:relative;width:260px;height:220px}
-.box{width:210px;height:155px;position:absolute;bottom:15px;left:25px;filter:drop-shadow(0 18px 19px #06150f99)}
-.boxbody{position:absolute;left:15px;bottom:0;width:180px;height:112px;background:linear-gradient(90deg,#761e32 0%,#a82f46 18%,#c34756 50%,#a52e43 82%,#701b30 100%);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);border-bottom:3px solid #e8c77e}
-.boxbody:before{content:"";position:absolute;left:76px;top:0;width:30px;height:100%;background:linear-gradient(90deg,#d2aa61,#f4d995,#c69a50)}
-.boxbody:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff22,transparent 35%,#00000018 75%,transparent)}
-.lid{position:absolute;z-index:2;left:7px;top:34px;width:196px;height:38px;border:2px solid #edcd86;border-radius:4px;background:linear-gradient(180deg,#d45a67,#a92e45 55%,#7f2036);box-shadow:0 5px 8px #40101e88;transform-origin:20px 30px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.lid:before{content:"";position:absolute;left:79px;top:0;width:32px;height:100%;background:linear-gradient(90deg,#c69a50,#f4d995,#d2aa61)}
-.bow{position:absolute;z-index:4;top:2px;left:83px;width:42px;height:34px}
-.bow:before,.bow:after{content:"";position:absolute;width:37px;height:26px;border:8px solid #edcf8b;box-shadow:inset 0 0 0 1px #a77c3e; background:#b53b4c}
-.bow:before{left:-13px;top:3px;border-radius:80% 20% 65% 35%;transform:rotate(22deg)}
-.bow:after{left:18px;top:3px;border-radius:20% 80% 35% 65%;transform:rotate(-22deg)}
-.open .lid{transform:translate(-9px,-62px) rotate(-27deg)}
+.box{width:240px;height:178px;position:absolute;bottom:10px;left:10px;filter:drop-shadow(0 20px 17px #04130eaa);overflow:visible}
+.gift-svg{width:100%;height:100%;overflow:visible}
+.gift-body{filter:drop-shadow(0 5px 5px #3b101c55)}
+.gift-lid{transform-box:fill-box;transform-origin:20% 85%;transition:transform 1s cubic-bezier(.18,.8,.2,1)}
+.open .gift-lid{transform:translate(-9px,-47px) rotate(-23deg)}
+.gift-bow{filter:drop-shadow(0 3px 2px #4b1b20aa)}
 .camera{position:absolute;z-index:5;left:50%;bottom:75px;width:116px;height:76px;border-radius:13px;background:linear-gradient(145deg,#fff9e9,#c8d7c7);border:3px solid #e2c17e;box-shadow:0 9px 18px #071a13aa;opacity:0;transform:translate(-50%,45px) scale(.65);pointer-events:none}
 .camera:before{content:"";position:absolute;left:12px;top:-13px;width:42px;height:14px;border-radius:6px 6px 0 0;background:#d9e2d2;border:2px solid #e2c17e;border-bottom:0}
 .camera:after{content:"";position:absolute;right:11px;top:10px;width:13px;height:9px;border-radius:3px;background:#fff7d9;box-shadow:0 0 0 2px #a5b7a4}
@@ -69,7 +64,39 @@ h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:13px 0 8px;color:#ff
 <h1>Un regalo para ti, Erika</h1>
 <p class="sub">Hay cosas que no caben en una caja… pero esta empieza aquí.</p>
 <button id="gift" aria-label="Abrir el regalo">
- <div class="box" aria-hidden="true"><div class="boxbody"></div><div class="lid"></div><div class="bow"></div></div>
+ <div class="box" aria-hidden="true">
+  <svg class="gift-svg" viewBox="0 0 240 178" role="presentation">
+   <defs>
+    <linearGradient id="giftFront" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#70182d"/><stop offset=".22" stop-color="#a92d43"/><stop offset=".52" stop-color="#c94c5b"/><stop offset=".82" stop-color="#a52b40"/><stop offset="1" stop-color="#681629"/></linearGradient>
+    <linearGradient id="giftSide" x1="0" x2="1"><stop stop-color="#5d1427"/><stop offset="1" stop-color="#8f2038"/></linearGradient>
+    <linearGradient id="giftGold" x1="0" x2="1"><stop stop-color="#a87935"/><stop offset=".35" stop-color="#f8e3a7"/><stop offset=".65" stop-color="#d6ad61"/><stop offset="1" stop-color="#95672e"/></linearGradient>
+    <linearGradient id="giftLid" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e06a72"/><stop offset=".48" stop-color="#b8374d"/><stop offset="1" stop-color="#771b32"/></linearGradient>
+    <linearGradient id="giftShine" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#24000b" stop-opacity=".2"/></linearGradient>
+   </defs>
+   <g class="gift-body">
+    <path d="M25 67 120 27 215 67 215 155 120 174 25 155Z" fill="url(#giftSide)" stroke="#e8c77e" stroke-width="2"/>
+    <path d="M25 67 120 93 120 174 25 155Z" fill="url(#giftFront)" stroke="#e8c77e" stroke-width="2"/>
+    <path d="M120 93 215 67 215 155 120 174Z" fill="#8e2038" stroke="#d7b16e" stroke-width="2"/>
+    <path d="M25 67 120 27 215 67 120 99Z" fill="#d65b68" stroke="#f0d18b" stroke-width="2"/>
+    <path d="M103 35 137 35 154 164 120 171Z" fill="url(#giftGold)"/>
+    <path d="M25 67 120 93 120 174 25 155Z" fill="url(#giftShine)"/>
+    <path d="M120 93 215 67 215 155 120 174Z" fill="url(#giftShine)"/>
+   </g>
+   <g class="gift-lid">
+    <path d="M13 57 119 13 228 57 120 101Z" fill="#7c1c32" stroke="#f0d18b" stroke-width="3"/>
+    <path d="M13 57 120 101 120 119 13 75Z" fill="url(#giftLid)" stroke="#d6b16e" stroke-width="2"/>
+    <path d="M120 101 228 57 228 75 120 119Z" fill="#8b2038" stroke="#d6b16e" stroke-width="2"/>
+    <path d="M105 20 137 20 154 105 120 119Z" fill="url(#giftGold)"/>
+    <path d="M120 13 228 57 120 101 13 57Z" fill="url(#giftLid)" opacity=".65"/>
+   </g>
+   <g class="gift-bow" stroke="url(#giftGold)" stroke-width="8" stroke-linejoin="round">
+    <path d="M120 29 C91 -3 56 10 76 37 C89 54 108 43 120 35" fill="#b83249"/>
+    <path d="M120 29 C149 -3 184 10 164 37 C151 54 132 43 120 35" fill="#b83249"/>
+    <path d="M120 30 C101 50 105 65 120 67 C135 65 139 50 120 30Z" fill="#d34b5b"/>
+   </g>
+   <path d="M112 33 128 33 132 95 116 101Z" fill="url(#giftGold)" opacity=".9"/>
+  </svg>
+ </div>
  <div class="camera" aria-hidden="true"><div class="lens"></div><div class="camera-brand">INSTANT · LOVE</div><div class="mini-print"><img src="foto.jpg" alt=""></div></div>
  <div id="hint">Pulsa para abrir tu regalo</div>
 </button>
