@@ -14,21 +14,34 @@ main{width:min(900px,100%);margin:auto;padding:34px 18px 60px;text-align:center;
 .kicker{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e5d1a4}
 h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:13px 0 8px;color:#fff4d9}
 .sub{color:#d9e6d9;font-size:16px;margin:0 0 26px}
-#gift{border:0;background:transparent;color:inherit;cursor:pointer;padding:12px;display:block;margin:10px auto 0;transition:transform .3s}
-#gift:hover{transform:translateY(-5px)}
-.box{width:190px;height:135px;margin:0 auto;position:relative;filter:drop-shadow(0 15px 20px #06150f88)}
+#gift{border:0;background:transparent;color:inherit;cursor:pointer;padding:12px;display:block;margin:10px auto 0;position:relative;width:230px;height:190px}
+.box{width:190px;height:135px;margin:0 auto;position:absolute;bottom:15px;left:20px;filter:drop-shadow(0 15px 20px #06150f88)}
 .boxbody{position:absolute;bottom:0;left:8px;width:174px;height:100px;border-radius:5px 5px 12px 12px;background:linear-gradient(90deg,#8b2636,#b83b4b 48%,#8b2636);border:2px solid #e0b879}
 .boxbody:before{content:"";position:absolute;left:73px;top:0;width:27px;height:100%;background:#e2c17e}
-.lid{position:absolute;top:22px;left:0;width:190px;height:36px;border-radius:5px;background:linear-gradient(#c64d5b,#922b3c);border:2px solid #e0b879;transform-origin:12px 30px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lid{position:absolute;top:22px;left:0;width:190px;height:36px;border-radius:5px;background:linear-gradient(#c64d5b,#922b3c);border:2px solid #e0b879;transform-origin:12px 30px;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
 .lid:after{content:"";position:absolute;left:79px;top:0;width:28px;height:100%;background:#e2c17e}
 .bow{position:absolute;top:0;left:75px;width:42px;height:32px;border:8px solid #e2c17e;border-radius:50% 50% 8px 50%;transform:rotate(25deg)}
 .bow:after{content:"";position:absolute;width:42px;height:32px;border:8px solid #e2c17e;border-radius:50% 50% 50% 8px;left:20px;top:-8px;transform:rotate(-50deg)}
 .open .lid{transform:translate(-5px,-48px) rotate(-23deg)}
-#hint{font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e6d3a8;margin:18px 0 0}
-#surprise{display:none;margin:34px auto 0;perspective:1400px;animation:rise .9s ease both}
+/* Cámara instantánea que sale del regalo */
+.camera{position:absolute;z-index:3;left:50%;bottom:66px;width:116px;height:76px;border-radius:13px;background:linear-gradient(145deg,#f8f2df,#c9d6c6);border:3px solid #e2c17e;box-shadow:0 9px 18px #071a13aa;opacity:0;transform:translate(-50%,45px) scale(.65);pointer-events:none}
+.camera:before{content:"";position:absolute;left:12px;top:-13px;width:42px;height:14px;border-radius:6px 6px 0 0;background:#d9e2d2;border:2px solid #e2c17e;border-bottom:0}
+.camera:after{content:"";position:absolute;right:11px;top:10px;width:13px;height:9px;border-radius:3px;background:#fff7d9;box-shadow:0 0 0 2px #a5b7a4;opacity:.9}
+.lens{position:absolute;left:50%;top:50%;width:43px;height:43px;transform:translate(-50%,-43%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#789a8b 0 9%,#294d43 22%,#102b28 55%,#d4c39d 58% 66%,#49665a 69%);border:4px solid #f7f1df;box-shadow:0 0 0 3px #718878}
+.camera-brand{position:absolute;left:8px;bottom:5px;font:7px Arial,sans-serif;letter-spacing:1px;color:#52675a}
+.mini-print{position:absolute;z-index:4;left:50%;top:-40px;width:46px;height:58px;padding:3px 3px 0;background:#fffdf7;box-shadow:0 3px 8px #071a1366;opacity:0;transform:translateX(-50%) translateY(25px) rotate(7deg)}
+.mini-print img{width:100%;height:43px;object-fit:cover;display:block}
+.mini-print:after{content:"";display:block;width:18px;height:2px;background:#b9b3a5;margin:3px auto}
+.open .camera{animation:cameraRise 1s .35s cubic-bezier(.2,.8,.2,1) forwards}
+.open .mini-print{animation:printEject .85s 1.15s cubic-bezier(.2,.8,.2,1) forwards}
+.open .camera{animation:cameraRise 1s .35s cubic-bezier(.2,.8,.2,1) forwards,cameraFlash .22s 1.35s}
+#hint{font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e6d3a8;margin:0;position:absolute;bottom:-4px;left:0;right:0}
+#surprise{display:none;margin:34px auto 0;perspective:1400px}
 .open #surprise{display:block}
-.instruction{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e5d1a4;margin:0 0 18px}
-.card-stage{width:min(360px,86vw);height:490px;margin:0 auto;perspective:1400px;touch-action:pan-y}
+.instruction{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e5d1a4;margin:0 0 18px;opacity:0}
+.card-stage{width:min(360px,86vw);height:490px;margin:0 auto;perspective:1400px;touch-action:pan-y;opacity:0}
+.capture-done .card-stage{animation:photoReveal .9s .1s ease both}
+.capture-done .instruction{animation:photoReveal .7s ease both}
 .polaroid{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1);cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 22px 24px #06150f99)}
 .polaroid:active{cursor:grabbing}
 .polaroid.flipped{transform:rotateY(180deg)}
@@ -43,9 +56,12 @@ h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:13px 0 8px;color:#ff
 .sign{position:relative;text-align:right;color:#315b47;font-style:italic;font-size:18px;margin-top:auto;padding-top:10px}
 .flip-hint{font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e5d1a4;margin:20px 0 0}
 .footer{font:11px Arial,sans-serif;letter-spacing:.12em;color:#d4dfd1;margin-top:27px}
-@keyframes rise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cameraRise{0%{opacity:0;transform:translate(-50%,45px) scale(.65)}65%{opacity:1;transform:translate(-50%,-88px) scale(1.05)}82%{transform:translate(-50%,-78px) scale(1)}100%{opacity:1;transform:translate(-50%,-82px) scale(1)}}
+@keyframes printEject{0%{opacity:0;transform:translateX(-50%) translateY(25px) rotate(7deg)}25%{opacity:1}100%{opacity:1;transform:translateX(-50%) translateY(-45px) rotate(4deg)}}
+@keyframes cameraFlash{0%{filter:brightness(1)}45%{filter:brightness(2.8)}100%{filter:brightness(1)}}
+@keyframes photoReveal{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:390px){.card-stage{height:460px}.front img{height:375px}.back{padding:18px 16px 16px}.back p{font-size:13px;line-height:1.48}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.capture-done .card-stage,.capture-done .instruction{opacity:1}}
 </style>
 </head>
 <body>
@@ -55,6 +71,10 @@ h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:13px 0 8px;color:#ff
 <p class="sub">Hay cosas que no caben en una caja… pero esta empieza aquí.</p>
 <button id="gift" aria-label="Abrir el regalo">
  <div class="box" aria-hidden="true"><div class="boxbody"></div><div class="lid"></div><div class="bow"></div></div>
+ <div class="camera" aria-hidden="true">
+  <div class="lens"></div><div class="camera-brand">INSTANT · LOVE</div>
+  <div class="mini-print"><img src="foto.jpg" alt=""></div>
+ </div>
  <div id="hint">Pulsa para abrir tu regalo</div>
 </button>
 <section id="surprise" aria-live="polite">
@@ -81,7 +101,7 @@ const gift=document.getElementById('gift');
 const card=document.getElementById('polaroid');
 const hint=document.getElementById('flipHint');
 let flipped=false;
-let startX=0,startY=0,dragging=false,moved=false;
+let startX=0,startY=0,dragging=false;
 function setFlip(value){
  flipped=value;
  card.classList.toggle('flipped',flipped);
@@ -90,21 +110,24 @@ function setFlip(value){
 gift.addEventListener('click',()=>{
  if(document.body.classList.contains('open'))return;
  document.body.classList.add('open');
- document.getElementById('hint').textContent='Tu regalo, con todo mi cariño 💚';
+ document.getElementById('hint').textContent='¡Mira lo que ha salido! 💚';
  gift.setAttribute('aria-expanded','true');
- document.getElementById('surprise').scrollIntoView({behavior:'smooth',block:'start'});
+ window.setTimeout(()=>{
+  document.body.classList.add('capture-done');
+  document.getElementById('surprise').scrollIntoView({behavior:'smooth',block:'start'});
+ },2050);
 });
 card.addEventListener('pointerdown',event=>{
  if(event.pointerType==='mouse'&&event.button!==0)return;
- startX=event.clientX;startY=event.clientY;dragging=true;moved=false;
+ startX=event.clientX;startY=event.clientY;dragging=true;
  card.setPointerCapture(event.pointerId);
 });
 card.addEventListener('pointerup',event=>{
  if(!dragging)return;
  const dx=event.clientX-startX,dy=event.clientY-startY;
  dragging=false;
- if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)) {moved=true;setFlip(dx<0?!flipped:!flipped);}
- else if(!moved)setFlip(!flipped);
+ if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))setFlip(!flipped);
+ else setFlip(!flipped);
 });
 card.addEventListener('pointercancel',()=>{dragging=false;});
 card.addEventListener('keydown',event=>{
